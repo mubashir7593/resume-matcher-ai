@@ -166,6 +166,8 @@ def match_candidate(
     candidate: dict[str, Any],
     job: dict[str, Any],
     config_path: str | Path | None = None,
+    *,
+    loaded_config: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     """
     Score a candidate against a job.
@@ -176,7 +178,7 @@ def match_candidate(
     if not isinstance(candidate, dict) or not isinstance(job, dict):
         raise TypeError("Candidate and job must be dictionaries.")
 
-    config = load_config(config_path)
+    config = loaded_config if loaded_config is not None else load_config(config_path)
     weights = config["weights"]
 
     candidate_skills = set(candidate.get("canonical_skills", []))
